@@ -277,7 +277,7 @@ class AggregateMergeFunctionTest {
     @Test
     void testStatefulAggregatorsResetAfterRemovingDelete() {
         Options options = new Options();
-        options.set("fields.a.aggregate-function", "listagg");
+        options.set("fields.a.aggregate-function", "first_non_null_value");
         options.set("fields.b.aggregate-function", "collect");
         options.set("aggregation.remove-record-on-delete", "true");
         MergeFunction<KeyValue> aggregateFunction =
